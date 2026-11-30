@@ -104,3 +104,8 @@ Rodada,GP,Data,Piloto_ID,Piloto,Equipe_ID,Equipe,Ranking,Percentual_Votos
 21,Las Vegas Grand Prix,2026-11-22,kimi-antonelli,Kimi Antonelli,mercedes,Mercedes,3,8.21
 21,Las Vegas Grand Prix,2026-11-22,lewis-hamilton,Lewis Hamilton,ferrari,Ferrari,4,6.66
 21,Las Vegas Grand Prix,2026-11-22,george-russell,George Russell,mercedes,Mercedes,5,6.15
+22,Qatar Grand Prix,2026-11-29,oscar-piastri,Oscar Piastri,mclaren,McLaren,1,19.11
+22,Qatar Grand Prix,2026-11-29,kimi-antonelli,Kimi Antonelli,mercedes,Mercedes,2,19.09
+22,Qatar Grand Prix,2026-11-29,max-verstappen,Max Verstappen,red-bull,Red Bull,3,16.35
+22,Qatar Grand Prix,2026-11-29,george-russell,George Russell,mercedes,Mercedes,4,11.47
+22,Qatar Grand Prix,2026-11-29,lando-norris,Lando Norris,mclaren,McLaren,5,5.72

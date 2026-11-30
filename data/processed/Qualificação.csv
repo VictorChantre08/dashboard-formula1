@@ -584,3 +584,25 @@ Rodada,GP,Data,Sessão,Piloto_ID,Piloto,Número,Equipe_ID,Equipe,Posição,Situa
 21,Las Vegas Grand Prix,2026-11-22,Qualificação,lance-stroll,Lance Stroll,18,aston-martin,Aston Martin,20,Classificado,1:37.550,,,97.55,,,,10.0
 21,Las Vegas Grand Prix,2026-11-22,Qualificação,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,21,Classificado,1:37.601,,,97.601,,,,11.0
 21,Las Vegas Grand Prix,2026-11-22,Qualificação,oliver-bearman,Oliver Bearman,87,haas,Haas,,NC,1:48.005,,,108.005,,,,8.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,george-russell,George Russell,63,mercedes,Mercedes,1,Classificado,1:22.557,1:22.079,1:21.695,82.557,82.079,81.695,,12.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,kimi-antonelli,Kimi Antonelli,12,mercedes,Mercedes,2,Classificado,1:22.708,1:22.373,1:21.823,82.708,82.373,81.823,+0.128,15.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,lando-norris,Lando Norris,1,mclaren,McLaren,3,Classificado,1:22.993,1:22.540,1:22.175,82.993,82.54,82.175,+0.480,15.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,oscar-piastri,Oscar Piastri,81,mclaren,McLaren,4,Classificado,1:23.165,1:22.615,1:22.245,83.165,82.615,82.245,+0.550,15.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,isack-hadjar,Isack Hadjar,6,red-bull,Red Bull,5,Classificado,1:22.858,1:22.344,1:22.291,82.858,82.344,82.291,+0.596,12.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,max-verstappen,Max Verstappen,3,red-bull,Red Bull,6,Classificado,1:22.833,1:22.435,1:22.332,82.833,82.435,82.332,+0.637,12.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,charles-leclerc,Charles Leclerc,16,ferrari,Ferrari,7,Classificado,1:23.369,1:23.005,1:22.955,83.369,83.005,82.955,+1.260,18.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,arvid-lindblad,Arvid Lindblad,41,racing-bulls,Racing Bulls,8,Classificado,1:23.438,1:23.071,1:23.032,83.438,83.071,83.032,+1.337,15.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,lewis-hamilton,Lewis Hamilton,44,ferrari,Ferrari,9,Classificado,1:23.550,1:23.118,1:23.108,83.55,83.118,83.108,+1.413,18.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,liam-lawson,Liam Lawson,30,racing-bulls,Racing Bulls,10,Classificado,1:24.100,1:23.127,1:23.134,84.1,83.127,83.134,+1.439,15.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,oliver-bearman,Oliver Bearman,87,haas,Haas,11,Classificado,1:23.819,1:23.367,,83.819,83.367,,,12.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,pierre-gasly,Pierre Gasly,10,alpine,Alpine,12,Classificado,1:23.675,1:23.568,,83.675,83.568,,,12.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,gabriel-bortoleto,Gabriel Bortoleto,5,audi,Audi,13,Classificado,1:23.985,1:23.654,,83.985,83.654,,,12.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,franco-colapinto,Franco Colapinto,43,alpine,Alpine,14,Classificado,1:24.274,1:23.659,,84.274,83.659,,,12.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,rafael-camara,Rafael Câmara,51,haas,Haas,15,Classificado,1:24.026,1:23.863,,84.026,83.863,,,15.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,nico-hulkenberg,Nico Hülkenberg,27,audi,Audi,16,Classificado,1:23.867,1:23.899,,83.867,83.899,,,12.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,carlos-sainz-jr,Carlos Sainz Jr.,55,williams,Williams,17,Classificado,1:24.370,,,84.37,,,,9.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,alexander-albon,Alexander Albon,23,williams,Williams,18,Classificado,1:24.552,,,84.552,,,,9.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,fernando-alonso,Fernando Alonso,14,aston-martin,Aston Martin,19,Classificado,1:24.710,,,84.71,,,,9.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,lance-stroll,Lance Stroll,18,aston-martin,Aston Martin,20,Classificado,1:25.250,,,85.25,,,,9.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,21,Classificado,1:25.363,,,85.363,,,,9.0
+22,Qatar Grand Prix,2026-11-29,Qualificação,sergio-perez,Sergio Pérez,11,cadillac,Cadillac,22,Classificado,1:25.799,,,85.799,,,,9.0

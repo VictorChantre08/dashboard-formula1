@@ -1,0 +1,358 @@
+// =====================================================================================
+//  Medidas DAX · Painel F1 2026
+//
+//  Modelo esperado (veja o README desta pasta):
+//    Dimensões: 'Calendário'[Rodada] · Pilotos[Piloto_ID] · Equipes[Equipe_ID]
+//    Fatos:     Resultados_Corrida · Resultados_Sprint · 'Qualificação' · Pit_Stops · 'Voltas_Rápidas'
+//    Tabela das medidas: _Medidas (crie com  _Medidas = { 1 }  e oculte a coluna)
+//
+//  Como importar:
+//    • Tabular Editor 3: Arquivo > Novo > DAX Script, cole este arquivo e execute (F5).
+//    • Power BI Desktop ou Tabular Editor 2: crie cada medida e cole só a expressão (depois do sinal "=").
+//
+//  Convenção de nomes: medidas em português, com a unidade entre parênteses quando há (s = segundos).
+// =====================================================================================
+
+
+// ------------------------------- PONTOS E RESULTADOS --------------------------------
+
+MEASURE _Medidas[Pontos Corrida] = SUM ( Resultados_Corrida[Pontos] )
+
+MEASURE _Medidas[Pontos Sprint] = SUM ( Resultados_Sprint[Pontos] )
+
+// BLANK() + número = número, então um piloto sem sprint não vira vazio.
+MEASURE _Medidas[Pontos] = [Pontos Corrida] + [Pontos Sprint]
+
+MEASURE _Medidas[Largadas] = COUNTROWS ( Resultados_Corrida )
+
+// Para cada contagem de posição abaixo, o filtro usa IN { ... } de propósito.
+// Em DAX, BLANK() <= 3 é VERDADEIRO. Quem não terminou tem Posição vazia e entraria nos pódios.
+MEASURE _Medidas[Vitórias] =
+    CALCULATE ( COUNTROWS ( Resultados_Corrida ), Resultados_Corrida[Posição] = 1 )
+
+MEASURE _Medidas[Pódios] =
+    CALCULATE ( COUNTROWS ( Resultados_Corrida ), Resultados_Corrida[Posição] IN { 1, 2, 3 } )
+
+MEASURE _Medidas[Segundos Lugares] =
+    CALCULATE ( COUNTROWS ( Resultados_Corrida ), Resultados_Corrida[Posição] = 2 )
+
+MEASURE _Medidas[Terceiros Lugares] =
+    CALCULATE ( COUNTROWS ( Resultados_Corrida ), Resultados_Corrida[Posição] = 3 )
+
+MEASURE _Medidas[Quartos Lugares] =
+    CALCULATE ( COUNTROWS ( Resultados_Corrida ), Resultados_Corrida[Posição] = 4 )
+
+MEASURE _Medidas[Quintos Lugares] =
+    CALCULATE ( COUNTROWS ( Resultados_Corrida ), Resultados_Corrida[Posição] = 5 )
+
+MEASURE _Medidas[Sextos Lugares] =
+    CALCULATE ( COUNTROWS ( Resultados_Corrida ), Resultados_Corrida[Posição] = 6 )
+
+// Pole = 1º lugar na sessão "Qualificação" (a "Sprint Qualifying" não conta).
+MEASURE _Medidas[Poles] =
+    CALCULATE (
+        COUNTROWS ( 'Qualificação' ),
+        'Qualificação'[Sessão] = "Qualificação",
+        'Qualificação'[Posição] = 1
+    )
+
+// Abandono = situação "DNF". Não classificado (NC) e não largou (DNS) ficam de fora, como no pipeline.
+MEASURE _Medidas[Abandonos] =
+    CALCULATE ( COUNTROWS ( Resultados_Corrida ), Resultados_Corrida[Situação] = "DNF" )
+
+MEASURE _Medidas[Taxa de Abandono] = DIVIDE ( [Abandonos], [Largadas] )
+
+MEASURE _Medidas[Voltas Mais Rápidas] =
+    CALCULATE ( COUNTROWS ( 'Voltas_Rápidas' ), 'Voltas_Rápidas'[Ranking] = 1 )
+
+// AVERAGE ignora vazios: quem largou do pit lane (sem posição de grid) não entra na média.
+MEASURE _Medidas[Largada Média] = AVERAGE ( Resultados_Corrida[Grid] )
+
+MEASURE _Medidas[Chegada Média] = AVERAGE ( Resultados_Corrida[Posição] )
+
+// Saldo = largada menos chegada. Positivo = ganhou posições. Só conta corridas com as duas posições.
+MEASURE _Medidas[Saldo Médio de Posições] =
+    AVERAGEX (
+        FILTER (
+            Resultados_Corrida,
+            NOT ISBLANK ( Resultados_Corrida[Grid] ) && NOT ISBLANK ( Resultados_Corrida[Posição] )
+        ),
+        Resultados_Corrida[Grid] - Resultados_Corrida[Posição]
+    )
+
+// Quanto do total de pontos vem de cada linha (ex.: piloto dentro da equipe).
+MEASURE _Medidas[% dos Pontos da Equipe] =
+    DIVIDE ( [Pontos], CALCULATE ( [Pontos], REMOVEFILTERS ( Pilotos ) ) )
+
+
+// ------------------------------------ CLASSIFICAÇÃO ---------------------------------
+
+// Desempate pela contagem de melhores resultados (regulamento da F1):
+// mais pontos; se empatar, mais vitórias; depois mais segundos lugares; e assim por diante.
+// Cada contagem ocupa 2 dígitos (uma temporada tem menos de 100 corridas), então o desempate
+// vira um único número comparável. Vai até o 6º lugar: com 23 corridas, empates além disso
+// são praticamente impossíveis. 700 pontos x 10^12 = 7x10^14, abaixo do limite de precisão (9x10^15).
+MEASURE _Medidas[Chave de Desempate] =
+    COALESCE ( [Pontos], 0 ) * 10 ^ 12
+        + COALESCE ( [Vitórias], 0 )          * 10 ^ 10
+        + COALESCE ( [Segundos Lugares], 0 )  * 10 ^ 8
+        + COALESCE ( [Terceiros Lugares], 0 ) * 10 ^ 6
+        + COALESCE ( [Quartos Lugares], 0 )   * 10 ^ 4
+        + COALESCE ( [Quintos Lugares], 0 )   * 10 ^ 2
+        + COALESCE ( [Sextos Lugares], 0 )
+
+MEASURE _Medidas[Posição Piloto] =
+    IF (
+        NOT ISBLANK ( [Pontos] ),
+        RANKX ( ALLSELECTED ( Pilotos[Piloto_ID] ), [Chave de Desempate], , DESC, SKIP )
+    )
+
+MEASURE _Medidas[Posição Equipe] =
+    IF (
+        NOT ISBLANK ( [Pontos] ),
+        RANKX ( ALLSELECTED ( Equipes[Equipe_ID] ), [Chave de Desempate], , DESC, SKIP )
+    )
+
+// Líder do período escolhido no filtro de rodadas (muda com o filtro).
+MEASURE _Medidas[Líder do Período] =
+    MAXX (
+        TOPN ( 1, ALLSELECTED ( Pilotos[Piloto_ID], Pilotos[Nome] ), [Chave de Desempate], DESC ),
+        Pilotos[Nome]
+    )
+
+MEASURE _Medidas[Equipe Líder do Período] =
+    MAXX (
+        TOPN ( 1, ALLSELECTED ( Equipes[Equipe_ID], Equipes[Nome] ), [Chave de Desempate], DESC ),
+        Equipes[Nome]
+    )
+
+// Pontos acumulados até a rodada do eixo (gráfico de evolução). Fica vazio nas rodadas sem resultado.
+MEASURE _Medidas[Pontos Acumulados] =
+    VAR r = MAX ( 'Calendário'[Rodada] )
+    RETURN
+        IF (
+            NOT ISEMPTY ( Resultados_Corrida ),
+            CALCULATE (
+                [Pontos],
+                FILTER ( ALLSELECTED ( 'Calendário'[Rodada] ), 'Calendário'[Rodada] <= r )
+            )
+        )
+
+// Pontos do piloto menos pontos do líder naquela rodada (0 = é o líder).
+MEASURE _Medidas[Distância do Líder] =
+    VAR r = MAX ( 'Calendário'[Rodada] )
+    VAR PontosLider =
+        MAXX (
+            ALL ( Pilotos[Piloto_ID] ),
+            CALCULATE (
+                [Pontos],
+                FILTER ( ALLSELECTED ( 'Calendário'[Rodada] ), 'Calendário'[Rodada] <= r )
+            )
+        )
+    RETURN
+        IF ( NOT ISEMPTY ( Resultados_Corrida ), [Pontos Acumulados] - PontosLider )
+
+
+// ------------------------------ TÍTULO DECIDIDO (TEMPORADA INTEIRA) -------------------
+// Estas medidas ignoram o filtro de rodadas (ALL em 'Calendário'): o campeão não depende
+// do que o visitante selecionou. Regra: o título está decidido quando a vantagem do líder sobre
+// o segundo passa o máximo de pontos que ainda podem ser conquistados.
+//   Pilotos:  25 por corrida restante + 8 por sprint restante
+//   Equipes:  43 por corrida restante (25 + 18) + 15 por sprint restante (8 + 7)
+
+MEASURE _Medidas[Pontos na Temporada] = CALCULATE ( [Pontos], ALL ( 'Calendário' ) )
+
+MEASURE _Medidas[Chave na Temporada] = CALCULATE ( [Chave de Desempate], ALL ( 'Calendário' ) )
+
+MEASURE _Medidas[Corridas Restantes] =
+    COUNTROWS ( FILTER ( ALL ( 'Calendário' ), 'Calendário'[Status] <> "Concluída" ) )
+
+MEASURE _Medidas[Sprints Restantes] =
+    COUNTROWS (
+        FILTER (
+            ALL ( 'Calendário' ),
+            'Calendário'[Status] <> "Concluída" && 'Calendário'[Fim_de_Semana_Sprint] = "Sim"
+        )
+    )
+
+MEASURE _Medidas[Pontos em Disputa Pilotos] = [Corridas Restantes] * 25 + [Sprints Restantes] * 8
+
+MEASURE _Medidas[Pontos em Disputa Equipes] = [Corridas Restantes] * 43 + [Sprints Restantes] * 15
+
+MEASURE _Medidas[Vantagem do Líder Pilotos] =
+    VAR T = ADDCOLUMNS ( ALL ( Pilotos[Piloto_ID] ), "@p", [Pontos na Temporada] )
+    VAR Dois = TOPN ( 2, T, [@p], DESC )
+    RETURN MAXX ( Dois, [@p] ) - MINX ( Dois, [@p] )
+
+MEASURE _Medidas[Vantagem do Líder Equipes] =
+    VAR T = ADDCOLUMNS ( ALL ( Equipes[Equipe_ID] ), "@p", [Pontos na Temporada] )
+    VAR Dois = TOPN ( 2, T, [@p], DESC )
+    RETURN MAXX ( Dois, [@p] ) - MINX ( Dois, [@p] )
+
+// Primeira rodada em que o título ficou matematicamente decidido (vazio se ainda está em aberto).
+// Para cada rodada concluída r: pontos de cada piloto até r, vantagem do 1º sobre o 2º,
+// e pontos ainda possíveis nas rodadas depois de r.
+MEASURE _Medidas[Rodada do Título Pilotos] =
+    VAR Concluidas =
+        SELECTCOLUMNS (
+            FILTER ( ALL ( 'Calendário' ), 'Calendário'[Status] = "Concluída" ),
+            "Rod", 'Calendário'[Rodada]
+        )
+    VAR Decididas =
+        FILTER (
+            Concluidas,
+            VAR r = [Rod]
+            VAR T =
+                ADDCOLUMNS (
+                    ALL ( Pilotos[Piloto_ID] ),
+                    "@p", CALCULATE ( [Pontos], FILTER ( ALL ( 'Calendário'[Rodada] ), 'Calendário'[Rodada] <= r ) )
+                )
+            VAR Dois = TOPN ( 2, T, [@p], DESC )
+            VAR Vantagem = MAXX ( Dois, [@p] ) - MINX ( Dois, [@p] )
+            VAR Restam =
+                COUNTROWS ( FILTER ( ALL ( 'Calendário' ), 'Calendário'[Rodada] > r ) ) * 25
+                    + COUNTROWS (
+                        FILTER ( ALL ( 'Calendário' ), 'Calendário'[Rodada] > r && 'Calendário'[Fim_de_Semana_Sprint] = "Sim" )
+                    ) * 8
+            RETURN Vantagem > Restam
+        )
+    RETURN MINX ( Decididas, [Rod] )
+
+MEASURE _Medidas[Rodada do Título Equipes] =
+    VAR Concluidas =
+        SELECTCOLUMNS (
+            FILTER ( ALL ( 'Calendário' ), 'Calendário'[Status] = "Concluída" ),
+            "Rod", 'Calendário'[Rodada]
+        )
+    VAR Decididas =
+        FILTER (
+            Concluidas,
+            VAR r = [Rod]
+            VAR T =
+                ADDCOLUMNS (
+                    ALL ( Equipes[Equipe_ID] ),
+                    "@p", CALCULATE ( [Pontos], FILTER ( ALL ( 'Calendário'[Rodada] ), 'Calendário'[Rodada] <= r ) )
+                )
+            VAR Dois = TOPN ( 2, T, [@p], DESC )
+            VAR Vantagem = MAXX ( Dois, [@p] ) - MINX ( Dois, [@p] )
+            VAR Restam =
+                COUNTROWS ( FILTER ( ALL ( 'Calendário' ), 'Calendário'[Rodada] > r ) ) * 43
+                    + COUNTROWS (
+                        FILTER ( ALL ( 'Calendário' ), 'Calendário'[Rodada] > r && 'Calendário'[Fim_de_Semana_Sprint] = "Sim" )
+                    ) * 15
+            RETURN Vantagem > Restam
+        )
+    RETURN MINX ( Decididas, [Rod] )
+
+MEASURE _Medidas[Texto do Título Pilotos] =
+    IF (
+        ISBLANK ( [Rodada do Título Pilotos] ),
+        "Título em aberto",
+        "Título decidido na R" & [Rodada do Título Pilotos]
+    )
+
+MEASURE _Medidas[Texto do Título Equipes] =
+    IF (
+        ISBLANK ( [Rodada do Título Equipes] ),
+        "Título em aberto",
+        "Título decidido na R" & [Rodada do Título Equipes]
+    )
+
+// Nome do campeão: só aparece quando o título está decidido. Antes disso, mostra o líder.
+MEASURE _Medidas[Campeão de Pilotos] =
+    MAXX (
+        TOPN ( 1, ALL ( Pilotos[Piloto_ID], Pilotos[Nome] ), [Chave na Temporada], DESC ),
+        Pilotos[Nome]
+    )
+
+MEASURE _Medidas[Campeã de Equipes] =
+    MAXX (
+        TOPN ( 1, ALL ( Equipes[Equipe_ID], Equipes[Nome] ), [Chave na Temporada], DESC ),
+        Equipes[Nome]
+    )
+
+// Rótulo do cartão da taça: "Campeão" se decidido, "Líder" se ainda em aberto.
+MEASURE _Medidas[Rótulo da Taça Pilotos] =
+    IF ( ISBLANK ( [Rodada do Título Pilotos] ), "Líder", "Campeão" )
+
+MEASURE _Medidas[Rótulo da Taça Equipes] =
+    IF ( ISBLANK ( [Rodada do Título Equipes] ), "Líder", "Campeã" )
+
+
+// ------------------------------------- CORRIDAS -------------------------------------
+
+MEASURE _Medidas[Corridas no Período] =
+    CALCULATE ( COUNTROWS ( 'Calendário' ), 'Calendário'[Status] = "Concluída" )
+
+MEASURE _Medidas[Corridas Concluídas] =
+    CALCULATE ( COUNTROWS ( 'Calendário' ), 'Calendário'[Status] = "Concluída", ALL ( 'Calendário' ) )
+
+MEASURE _Medidas[Total de Corridas] = CALCULATE ( COUNTROWS ( 'Calendário' ), ALL ( 'Calendário' ) )
+
+// Corridas em que quem fez a pole também venceu (comparação pelo nome do piloto).
+MEASURE _Medidas[Poles Convertidas em Vitória] =
+    COUNTROWS (
+        FILTER (
+            'Calendário',
+            NOT ISBLANK ( 'Calendário'[Vencedor] ) && 'Calendário'[Vencedor] = 'Calendário'[Pole]
+        )
+    )
+
+MEASURE _Medidas[Vencedores Diferentes] =
+    CALCULATE (
+        DISTINCTCOUNT ( Resultados_Corrida[Piloto_ID] ),
+        Resultados_Corrida[Posição] = 1
+    )
+
+MEASURE _Medidas[Equipes Vencedoras] =
+    CALCULATE (
+        DISTINCTCOUNT ( Resultados_Corrida[Equipe_ID] ),
+        Resultados_Corrida[Posição] = 1
+    )
+
+MEASURE _Medidas[Próxima Corrida] =
+    VAR Proxima =
+        TOPN ( 1, FILTER ( ALL ( 'Calendário' ), 'Calendário'[Status] <> "Concluída" ), 'Calendário'[Rodada], ASC )
+    RETURN MAXX ( Proxima, 'Calendário'[Cidade] & ", " & FORMAT ( 'Calendário'[Data], "dd/mm" ) )
+
+// Saldo de posições de uma corrida individual (use na tabela de detalhe da corrida).
+MEASURE _Medidas[Posições Ganhas] =
+    SUMX (
+        FILTER (
+            Resultados_Corrida,
+            NOT ISBLANK ( Resultados_Corrida[Grid] ) && NOT ISBLANK ( Resultados_Corrida[Posição] )
+        ),
+        Resultados_Corrida[Grid] - Resultados_Corrida[Posição]
+    )
+
+
+// ------------------------------------- PIT STOPS ------------------------------------
+// Paradas de 600 s (10 min) ou mais são corrida interrompida por bandeira vermelha (R13: 21 paradas,
+// cerca de 31 min) e ficam fora das contas. O dado original permanece na tabela Pit_Stops.
+
+MEASURE _Medidas[Pit Stops] =
+    CALCULATE ( COUNTROWS ( Pit_Stops ), Pit_Stops[Tempo_s] < 600 )
+
+MEASURE _Medidas[Pit Stops Excluídos] =
+    CALCULATE ( COUNTROWS ( Pit_Stops ), Pit_Stops[Tempo_s] >= 600 )
+
+MEASURE _Medidas[Pit Mediano (s)] =
+    CALCULATE ( MEDIAN ( Pit_Stops[Tempo_s] ), Pit_Stops[Tempo_s] < 600 )
+
+MEASURE _Medidas[Pit Mais Rápido (s)] =
+    CALCULATE ( MIN ( Pit_Stops[Tempo_s] ), Pit_Stops[Tempo_s] < 600 )
+
+// Referência para o gráfico de pontos: mediana geral, ignorando o filtro de equipe.
+MEASURE _Medidas[Pit Mediano Geral (s)] =
+    CALCULATE ( [Pit Mediano (s)], REMOVEFILTERS ( Equipes ), REMOVEFILTERS ( Pilotos ) )
+
+
+// ------------------------------------ AUDITORIA -------------------------------------
+// Diferença entre os pontos calculados aqui e os pontos oficiais da classificação da fonte.
+// Com a temporada inteira selecionada, deve ser 0 para todo piloto e para toda equipe.
+
+MEASURE _Medidas[Diferença p/ Pontos Oficiais Pilotos] =
+    [Pontos na Temporada] - SUM ( Pilotos[Pontos_Oficiais] )
+
+MEASURE _Medidas[Diferença p/ Pontos Oficiais Equipes] =
+    [Pontos na Temporada] - SUM ( Equipes[Pontos_Oficiais] )

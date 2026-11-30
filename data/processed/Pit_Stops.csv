@@ -723,3 +723,44 @@ Rodada,GP,Data,Piloto_ID,Piloto,Número,Equipe_ID,Equipe,Ranking_Parada,Parada,V
 21,Las Vegas Grand Prix,2026-11-22,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,21,2,20,21.757,21.757
 21,Las Vegas Grand Prix,2026-11-22,rafael-camara,Rafael Câmara,51,haas,Haas,22,2,21,22.599,22.599
 21,Las Vegas Grand Prix,2026-11-22,isack-hadjar,Isack Hadjar,6,red-bull,Red Bull,23,2,26,33.131,33.131
+22,Qatar Grand Prix,2026-11-29,lance-stroll,Lance Stroll,18,aston-martin,Aston Martin,1,1,8,38.503,38.503
+22,Qatar Grand Prix,2026-11-29,gabriel-bortoleto,Gabriel Bortoleto,5,audi,Audi,2,1,9,27.823,27.823
+22,Qatar Grand Prix,2026-11-29,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,3,1,9,30.441,30.441
+22,Qatar Grand Prix,2026-11-29,nico-hulkenberg,Nico Hülkenberg,27,audi,Audi,4,1,10,27.917,27.917
+22,Qatar Grand Prix,2026-11-29,rafael-camara,Rafael Câmara,51,haas,Haas,5,1,10,29.996,29.996
+22,Qatar Grand Prix,2026-11-29,george-russell,George Russell,63,mercedes,Mercedes,6,1,11,28.955,28.955
+22,Qatar Grand Prix,2026-11-29,kimi-antonelli,Kimi Antonelli,12,mercedes,Mercedes,7,1,11,34.214,34.214
+22,Qatar Grand Prix,2026-11-29,oscar-piastri,Oscar Piastri,81,mclaren,McLaren,8,1,11,28.301,28.301
+22,Qatar Grand Prix,2026-11-29,max-verstappen,Max Verstappen,3,red-bull,Red Bull,9,1,11,28.591,28.591
+22,Qatar Grand Prix,2026-11-29,lando-norris,Lando Norris,1,mclaren,McLaren,10,1,11,28.253,28.253
+22,Qatar Grand Prix,2026-11-29,isack-hadjar,Isack Hadjar,6,red-bull,Red Bull,11,1,11,40.618,40.618
+22,Qatar Grand Prix,2026-11-29,carlos-sainz-jr,Carlos Sainz Jr.,55,williams,Williams,12,1,11,28.481,28.481
+22,Qatar Grand Prix,2026-11-29,oliver-bearman,Oliver Bearman,87,haas,Haas,13,1,13,28.636,28.636
+22,Qatar Grand Prix,2026-11-29,pierre-gasly,Pierre Gasly,10,alpine,Alpine,14,1,14,28.851,28.851
+22,Qatar Grand Prix,2026-11-29,charles-leclerc,Charles Leclerc,16,ferrari,Ferrari,15,1,15,38.070,38.07
+22,Qatar Grand Prix,2026-11-29,lewis-hamilton,Lewis Hamilton,44,ferrari,Ferrari,16,1,16,28.277,28.277
+22,Qatar Grand Prix,2026-11-29,liam-lawson,Liam Lawson,30,racing-bulls,Racing Bulls,17,1,16,28.244,28.244
+22,Qatar Grand Prix,2026-11-29,alexander-albon,Alexander Albon,23,williams,Williams,18,1,16,28.046,28.046
+22,Qatar Grand Prix,2026-11-29,fernando-alonso,Fernando Alonso,14,aston-martin,Aston Martin,19,1,18,28.504,28.504
+22,Qatar Grand Prix,2026-11-29,sergio-perez,Sergio Pérez,11,cadillac,Cadillac,20,1,21,29.462,29.462
+22,Qatar Grand Prix,2026-11-29,lance-stroll,Lance Stroll,18,aston-martin,Aston Martin,21,2,24,79.012,79.012
+22,Qatar Grand Prix,2026-11-29,franco-colapinto,Franco Colapinto,43,alpine,Alpine,22,1,27,34.522,34.522
+22,Qatar Grand Prix,2026-11-29,charles-leclerc,Charles Leclerc,16,ferrari,Ferrari,23,2,30,28.497,28.497
+22,Qatar Grand Prix,2026-11-29,gabriel-bortoleto,Gabriel Bortoleto,5,audi,Audi,24,2,30,30.786,30.786
+22,Qatar Grand Prix,2026-11-29,max-verstappen,Max Verstappen,3,red-bull,Red Bull,25,2,31,28.290,28.29
+22,Qatar Grand Prix,2026-11-29,isack-hadjar,Isack Hadjar,6,red-bull,Red Bull,26,2,31,31.182,31.182
+22,Qatar Grand Prix,2026-11-29,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,27,2,30,28.748,28.748
+22,Qatar Grand Prix,2026-11-29,liam-lawson,Liam Lawson,30,racing-bulls,Racing Bulls,28,2,31,28.645,28.645
+22,Qatar Grand Prix,2026-11-29,oliver-bearman,Oliver Bearman,87,haas,Haas,29,2,31,28.653,28.653
+22,Qatar Grand Prix,2026-11-29,carlos-sainz-jr,Carlos Sainz Jr.,55,williams,Williams,30,2,31,28.551,28.551
+22,Qatar Grand Prix,2026-11-29,oscar-piastri,Oscar Piastri,81,mclaren,McLaren,31,2,33,28.123,28.123
+22,Qatar Grand Prix,2026-11-29,george-russell,George Russell,63,mercedes,Mercedes,32,2,34,35.900,35.9
+22,Qatar Grand Prix,2026-11-29,alexander-albon,Alexander Albon,23,williams,Williams,33,2,33,39.662,39.662
+22,Qatar Grand Prix,2026-11-29,kimi-antonelli,Kimi Antonelli,12,mercedes,Mercedes,34,2,35,27.950,27.95
+22,Qatar Grand Prix,2026-11-29,lewis-hamilton,Lewis Hamilton,44,ferrari,Ferrari,35,2,37,28.287,28.287
+22,Qatar Grand Prix,2026-11-29,nico-hulkenberg,Nico Hülkenberg,27,audi,Audi,36,2,37,28.048,28.048
+22,Qatar Grand Prix,2026-11-29,rafael-camara,Rafael Câmara,51,haas,Haas,37,2,37,31.111,31.111
+22,Qatar Grand Prix,2026-11-29,lando-norris,Lando Norris,1,mclaren,McLaren,38,2,38,27.881,27.881
+22,Qatar Grand Prix,2026-11-29,pierre-gasly,Pierre Gasly,10,alpine,Alpine,39,2,41,29.379,29.379
+22,Qatar Grand Prix,2026-11-29,franco-colapinto,Franco Colapinto,43,alpine,Alpine,40,2,46,28.630,28.63
+22,Qatar Grand Prix,2026-11-29,sergio-perez,Sergio Pérez,11,cadillac,Cadillac,41,2,45,30.949,30.949

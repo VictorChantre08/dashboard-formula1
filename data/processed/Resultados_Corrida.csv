@@ -414,7 +414,7 @@ Rodada,GP,Data,Piloto_ID,Piloto,Número,Equipe_ID,Equipe,Motor,Grid,Posição,Si
 19,Mexican Grand Prix,2026-11-01,pierre-gasly,Pierre Gasly,10,alpine,Alpine,Mercedes,9,17,Classificado,71.0,2:21:20.255,30.000,+51.483,+20.788,,0
 19,Mexican Grand Prix,2026-11-01,arvid-lindblad,Arvid Lindblad,41,racing-bulls,Racing Bulls,Red Bull Ford,8,,DNF,58.0,,,,,Collision,0
 19,Mexican Grand Prix,2026-11-01,oliver-bearman,Oliver Bearman,87,haas,Haas,Ferrari,14,,DNF,47.0,,,,,Collision damage,0
-19,Mexican Grand Prix,2026-11-01,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,Ferrari,21,,DNF,42.0,,,,,Accident,0
+19,Mexican Grand Prix,2026-11-01,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,Ferrari,21,,DNF,42.0,,,,,Suspension,0
 19,Mexican Grand Prix,2026-11-01,lance-stroll,Lance Stroll,18,aston-martin,Aston Martin,Honda,19,,DNF,5.0,,,,,Engine,0
 19,Mexican Grand Prix,2026-11-01,fernando-alonso,Fernando Alonso,14,aston-martin,Aston Martin,Honda,17,,DNF,5.0,,,,,Engine,0
 20,São Paulo Grand Prix,2026-11-08,lando-norris,Lando Norris,1,mclaren,McLaren,Mercedes,1,1,Classificado,71.0,1:35:23.504,,,,,25
@@ -461,3 +461,25 @@ Rodada,GP,Data,Piloto_ID,Piloto,Número,Equipe_ID,Equipe,Motor,Grid,Posição,Si
 21,Las Vegas Grand Prix,2026-11-22,arvid-lindblad,Arvid Lindblad,41,racing-bulls,Racing Bulls,Red Bull Ford,5,,DNF,19.0,,,,,Spun off,0
 21,Las Vegas Grand Prix,2026-11-22,sergio-perez,Sergio Pérez,11,cadillac,Cadillac,Ferrari,16,,DNF,17.0,,,,,Collision,0
 21,Las Vegas Grand Prix,2026-11-22,alexander-albon,Alexander Albon,23,williams,Williams,Mercedes,14,,DNS,0.0,,,,,Brakes,0
+22,Qatar Grand Prix,2026-11-29,kimi-antonelli,Kimi Antonelli,12,mercedes,Mercedes,Mercedes,2,1,Classificado,57.0,1:23:58.209,,,,,25
+22,Qatar Grand Prix,2026-11-29,george-russell,George Russell,63,mercedes,Mercedes,Mercedes,1,2,Classificado,57.0,1:24:29.685,,+31.476,+31.476,,18
+22,Qatar Grand Prix,2026-11-29,oscar-piastri,Oscar Piastri,81,mclaren,McLaren,Mercedes,4,3,Classificado,57.0,1:24:31.226,,+33.017,+1.541,,15
+22,Qatar Grand Prix,2026-11-29,max-verstappen,Max Verstappen,3,red-bull,Red Bull,Red Bull Ford,6,4,Classificado,57.0,1:24:32.463,,+34.254,+1.237,,12
+22,Qatar Grand Prix,2026-11-29,lando-norris,Lando Norris,1,mclaren,McLaren,Mercedes,3,5,Classificado,57.0,1:24:37.340,,+39.131,+4.877,,10
+22,Qatar Grand Prix,2026-11-29,lewis-hamilton,Lewis Hamilton,44,ferrari,Ferrari,Ferrari,9,6,Classificado,57.0,1:24:55.727,,+57.518,+18.387,,8
+22,Qatar Grand Prix,2026-11-29,charles-leclerc,Charles Leclerc,16,ferrari,Ferrari,Ferrari,7,7,Classificado,57.0,1:24:56.210,,+58.001,+0.483,,6
+22,Qatar Grand Prix,2026-11-29,isack-hadjar,Isack Hadjar,6,red-bull,Red Bull,Red Bull Ford,5,8,Classificado,57.0,1:24:57.532,,+59.323,+1.322,,4
+22,Qatar Grand Prix,2026-11-29,liam-lawson,Liam Lawson,30,racing-bulls,Racing Bulls,Red Bull Ford,10,9,Classificado,56.0,,,+1 lap,,,2
+22,Qatar Grand Prix,2026-11-29,gabriel-bortoleto,Gabriel Bortoleto,5,audi,Audi,Audi,13,10,Classificado,56.0,,,+1 lap,,,1
+22,Qatar Grand Prix,2026-11-29,oliver-bearman,Oliver Bearman,87,haas,Haas,Ferrari,11,11,Classificado,56.0,,,+1 lap,,,0
+22,Qatar Grand Prix,2026-11-29,nico-hulkenberg,Nico Hülkenberg,27,audi,Audi,Audi,15,12,Classificado,56.0,,,+1 lap,,,0
+22,Qatar Grand Prix,2026-11-29,franco-colapinto,Franco Colapinto,43,alpine,Alpine,Mercedes,14,13,Classificado,56.0,,,+1 lap,,,0
+22,Qatar Grand Prix,2026-11-29,pierre-gasly,Pierre Gasly,10,alpine,Alpine,Mercedes,12,14,Classificado,56.0,,,+1 lap,,,0
+22,Qatar Grand Prix,2026-11-29,carlos-sainz-jr,Carlos Sainz Jr.,55,williams,Williams,Mercedes,16,15,Classificado,56.0,,,+1 lap,,,0
+22,Qatar Grand Prix,2026-11-29,rafael-camara,Rafael Câmara,51,haas,Haas,Ferrari,18,16,Classificado,56.0,,,+1 lap,,,0
+22,Qatar Grand Prix,2026-11-29,alexander-albon,Alexander Albon,23,williams,Williams,Mercedes,17,17,Classificado,55.0,,,+2 laps,,,0
+22,Qatar Grand Prix,2026-11-29,sergio-perez,Sergio Pérez,11,cadillac,Cadillac,Ferrari,22,18,Classificado,55.0,,,+2 laps,,,0
+22,Qatar Grand Prix,2026-11-29,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,Ferrari,21,19,Classificado,54.0,,,+3 laps,,,0
+22,Qatar Grand Prix,2026-11-29,fernando-alonso,Fernando Alonso,14,aston-martin,Aston Martin,Honda,19,,DNF,34.0,,,,,Battery,0
+22,Qatar Grand Prix,2026-11-29,lance-stroll,Lance Stroll,18,aston-martin,Aston Martin,Honda,20,,DNF,25.0,,,,,Injury,0
+22,Qatar Grand Prix,2026-11-29,arvid-lindblad,Arvid Lindblad,41,racing-bulls,Racing Bulls,Red Bull Ford,8,,DNF,12.0,,,,,Collision damage,0

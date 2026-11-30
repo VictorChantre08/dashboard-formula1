@@ -75,7 +75,7 @@ O repositório mostra o resultado dessas escolhas. As seções abaixo explicam p
 
 ## Para que serve
 
-O painel responde, com os dados da temporada até a 21ª etapa (Las Vegas), a perguntas como:
+O painel responde, com os dados da temporada até a 22ª etapa (Catar), a perguntas como:
 
 1. **Campeonato:** quem lidera, por quanto, e o título já está decidido?
 2. **Pilotos:** quem ganha posições na corrida, quem abandona mais, quem converte a pole em vitória?
@@ -144,16 +144,16 @@ Depois abra `http://localhost:8000` no navegador.
 
 ## Principais achados
 
-Números até a 21ª etapa (Las Vegas), com a temporada inteira selecionada. Conferi cada um nas tabelas do projeto.
+Números até a 22ª etapa (Catar), com a temporada inteira selecionada. Conferi cada um nas tabelas do projeto.
 
-1. **O título de pilotos já está decidido.** Kimi Antonelli lidera com 402 pontos, 98 à frente de Max Verstappen, e venceu 9 das 21 corridas. Depois da R19, a vantagem era de 119 pontos e restavam só 100 em disputa (4 corridas de 25 pontos). Na R18 ainda não estava decidido: 123 de vantagem contra 125 possíveis.
-2. **A Mercedes dominou a temporada.** Somou 666 pontos, venceu 12 das 21 corridas e teve apenas 2 abandonos em 42 largadas de carro. O título de construtores foi decidido na R20.
-3. **Verstappen chega ao fim do ano em alta.** Venceu 4 das últimas 6 corridas (R16, R17, R19 e R21) e foi quem mais pontuou nas últimas 5 etapas: 116 pontos contra 82 de Antonelli.
-4. **A Red Bull depende de um piloto.** Verstappen fez 304 dos 440 pontos da equipe (69%). Isack Hadjar, o companheiro, tem 122.
-5. **O 4º lugar foi decidido no desempate.** George Russell e Lando Norris têm 264 pontos e 3 vitórias cada. Russell fica à frente por ter mais segundos lugares (4 contra 2).
-6. **A pole vale muito.** 14 das 21 poles viraram vitória (67%).
-7. **O fim do grid sofreu com a confiabilidade.** A Aston Martin somou 7 pontos e abandonou 20 vezes em 42 largadas (Stroll 13, Alonso 7). A Cadillac não pontuou e abandonou 15 vezes.
-8. **Os pit stops são parecidos entre as equipes.** A mediana geral é de 24,2 s. Mercedes e Alpine (23,6 s) são as mais rápidas e a Cadillac (25,9 s) é a mais lenta: 2,3 s separam os extremos. A parada mais rápida do ano foi de Nico Hülkenberg, com 17,1 s, na Holanda (R12).
+1. **O título de pilotos já está decidido.** Kimi Antonelli lidera com 427 pontos, 111 à frente de Max Verstappen, e venceu 10 das 22 corridas. Depois da R19, a vantagem era de 119 pontos e restavam só 100 em disputa (4 corridas de 25 pontos). Na R18 ainda não estava decidido: 123 de vantagem contra 125 possíveis.
+2. **A Mercedes dominou a temporada.** Somou 709 pontos, venceu 13 das 22 corridas e teve apenas 2 abandonos em 44 largadas de carro. O título de construtores foi decidido na R20.
+3. **Verstappen chega ao fim do ano em alta.** Venceu 3 das últimas 6 corridas (R17, R19 e R21) e foi quem mais pontuou nas últimas 5 etapas: 95 pontos contra 87 de Antonelli.
+4. **A Red Bull depende de um piloto.** Verstappen fez 316 dos 456 pontos da equipe (69%). Isack Hadjar, o companheiro, tem 126.
+5. **O 3º lugar está bem apertado.** Russell (282), Hamilton (275) e Norris (274) cabem em 8 pontos. A definição fica para Abu Dhabi.
+6. **A pole vale muito.** 14 das 22 poles viraram vitória (64%).
+7. **O fim do grid sofreu com a confiabilidade.** A Aston Martin somou 7 pontos e abandonou 22 vezes em 44 largadas (Stroll 14, Alonso 8). A Cadillac não pontuou e abandonou 15 vezes.
+8. **Os pit stops são parecidos entre as equipes.** A mediana geral é de 24,3 s. A Mercedes (23,7 s) é a mais rápida e a Cadillac (26,1 s) é a mais lenta: 2,4 s separam os extremos. A parada mais rápida do ano foi de Nico Hülkenberg, com 17,1 s, na Holanda (R12).
 
 ## Como funciona por dentro
 
@@ -203,7 +203,7 @@ O `data.json` guarda só fatos (quem largou em que posição, quem chegou em qua
 
 ## Como conferi os números
 
-O pipeline roda 10 verificações a cada execução (aba `Validação` do Excel e saída no terminal). Na execução de referência (F1DB v2026.21.0, etapas 1 a 21), todas passaram: 2.337 pontos fecham entre pilotos e construtores, não há diferença em nenhum piloto ou equipe, e há 21 vitórias para 21 corridas.
+O pipeline roda 10 verificações a cada execução (aba `Validação` do Excel e saída no terminal). Na execução de referência (F1DB v2026.22.0, etapas 1 a 22), todas passaram: 2.438 pontos fecham entre pilotos e construtores, não há diferença em nenhum piloto ou equipe, e há 22 vitórias para 22 corridas.
 
 Além disso, comparei os resultados com fontes independentes:
 
@@ -212,21 +212,22 @@ Além disso, comparei os resultados com fontes independentes:
 | Classificação após a R17 contra a [Wikipedia](https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship) (23 pilotos e 11 equipes) | Nenhuma diferença |
 | Vencedores das etapas 1 a 18 contra a Wikipedia | Nenhuma diferença |
 | Classificação final após a R21 (25 pilotos e 11 equipes) contra a [PlanetF1](https://www.planetf1.com/news/f1-championship-standings-2026-las-vegas-grand-prix) | Nenhuma diferença |
+| Resultado do GP do Catar (R22, 10 primeiros) contra o [site oficial da F1](https://www.formula1.com/en/results/2026/races/1301/qatar/race-result) | Nenhuma diferença |
 | Calendário (23 etapas, GPs, cidades e fins de semana de prova) contra a [Crash.net](https://www.crash.net/f1/news/1073119/1/2026-f1-calendar-full-race-schedule-revealed) | Confere, incluindo Sepang |
-| Tabelas do pipeline contra uma primeira versão independente, feita com openpyxl e fórmulas do Excel | 49.881 células comparadas, nenhuma divergência |
+| Tabelas do pipeline contra uma primeira versão independente, feita com openpyxl e fórmulas do Excel | 49.881 células comparadas na versão da R21, nenhuma divergência |
 
 Há também 18 testes automatizados (`pytest`). Eles cobrem a leitura de YAML, a transformação e a validação de uma mini-temporada sintética de ponta a ponta (inclusive o caso em que a validação deve falhar porque os pontos não fecham), a exportação para o painel (formato das linhas, exclusão de paradas com bandeira vermelha, rejeição de sprint sem corrida) e a grafia dos arquivos gerados (nomes e cabeçalhos com acento, singular e plural nos textos da aba `LEIA-ME`).
 
 ## Limitações e pontos de atenção
 
-- **Faltam duas corridas.** Os dados vão até a R21 (F1DB v2026.21.0, de 22/11/2026). Catar (29/11) e Abu Dhabi (06/12) entram quando o F1DB publicar a nova versão e o pipeline rodar de novo.
+- **Falta uma corrida.** Os dados vão até a R22, o GP do Catar (F1DB v2026.22.0, de 29/11/2026). Abu Dhabi (06/12) entra quando o F1DB publicar a nova versão e o pipeline rodar de novo.
 - **A R16 foi disputada em Sepang, na Malásia.** Na fonte ela aparece como "Bahrain Grand Prix" porque a prova foi realizada na Malásia sob o nome oficial *Gulf Air Bahrain Grand Prix in Malaysia*. O painel mostra "Bahrein (Sepang)".
 - **A R13 (Itália) teve bandeira vermelha na volta 3** (acidente de Leclerc). A fonte registra 21 paradas de cerca de 31 minutos, que correspondem à espera nos boxes. O painel as exclui do cálculo de pit stops e avisa na aba. A tabela `Pit_Stops` mantém os registros originais.
-- **Tempos de pit stop.** Os valores da fonte (de 17 a 48 s, mediana de 24 s) são compatíveis com o tempo total de passagem pelo pit lane, e não com os 2 a 3 segundos em que o carro fica parado.
+- **Tempos de pit stop.** Os valores da fonte (de 17 a 81 s, mediana de 24 s) são compatíveis com o tempo total de passagem pelo pit lane, e não com os 2 a 3 segundos em que o carro fica parado.
 - **Datas em UTC.** A largada de Las Vegas foi no sábado à noite no horário local, mas em UTC já era domingo (22/11).
 - **Amostras pequenas.** Pilotos que correram poucas vezes (por exemplo, Ryō Hirakawa) têm médias que variam muito. Interprete com cautela.
 - **Nomes em inglês**, como na fonte (pilotos, equipes e circuitos).
-- **Conferência externa parcial.** A classificação foi conferida com fontes independentes nas etapas R17 e R21. As etapas R18 a R20 fecham pela soma interna dos pontos e pelos vencedores (R1 a R18), mas não têm uma segunda fonte para a classificação completa.
+- **Conferência externa parcial.** A classificação foi conferida com fontes independentes nas etapas R17 e R21, e o resultado da R22 foi conferido no site oficial. As etapas R18 a R20 fecham pela soma interna dos pontos e pelos vencedores (R1 a R18), mas não têm uma segunda fonte para a classificação completa.
 
 ## Detalhes técnicos
 
@@ -322,7 +323,7 @@ dashboard-formula1/
 
 ## Próximos passos
 
-- Atualizar com Catar (29/11) e Abu Dhabi (06/12) e fechar a temporada.
+- Atualizar com Abu Dhabi (06/12) e fechar a temporada.
 - Montar uma versão do painel no Power BI sobre as tabelas de `data/processed/`.
 - Complementar com outras fontes (por exemplo, telemetria), caso o escopo cresça.
 
