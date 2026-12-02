@@ -324,7 +324,7 @@ dashboard-formula1/
 ## Próximos passos
 
 - Atualizar com Abu Dhabi (06/12) e fechar a temporada.
-- Montar uma versão do painel no Power BI sobre as tabelas de `data/processed/`.
+- Concluir a versão em Power BI (em desenvolvimento), sobre as tabelas de `data/processed/`. O modelo, as medidas DAX, o tema e o roteiro das páginas já estão na pasta [`powerbi/`](powerbi/).
 - Complementar com outras fontes (por exemplo, telemetria), caso o escopo cresça.
 
 ## Autor
