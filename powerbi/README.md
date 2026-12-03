@@ -6,7 +6,8 @@ O relatório (`.pbix`) ainda será montado no Power BI Desktop. O que está pron
 
 | Arquivo | Para que serve |
 |---|---|
-| [`consultas.pq`](consultas.pq) | Consultas do Power Query (M) que leem os CSVs de `data/processed/` e definem os tipos de cada coluna |
+| [`F1_2026_para_PowerBI.xlsx`](F1_2026_para_PowerBI.xlsx) | **Caminho mais fácil.** As 8 tabelas do modelo em um só arquivo, com os nomes exatos que as medidas esperam. Gerado por [`gerar_excel_powerbi.py`](gerar_excel_powerbi.py) |
+| [`consultas.pq`](consultas.pq) | Alternativa: consultas do Power Query (M) que leem os CSVs de `data/processed/` |
 | [`medidas.dax`](medidas.dax) | 57 medidas DAX: pontos, classificação com desempate, título decidido, pit stops e auditoria |
 | [`tema-f1.json`](tema-f1.json) | Tema com as mesmas cores e fontes do painel web (versão clara) |
 | [`roteiro-paginas.md`](roteiro-paginas.md) | Páginas, visuais e campos de cada gráfico, espelhando as abas do painel web |
@@ -46,10 +47,10 @@ As tabelas de classificação (`Classif_*`) não entram no modelo. A classifica�
 
 ## Como montar, passo a passo
 
-1. **Dados.** Clone o repositório. Os CSVs ficam em `data/processed/`.
-2. **Parâmetro.** No Power BI Desktop, vá em *Transformar dados > Gerenciar parâmetros > Novo*. Crie `PastaDados` (texto) com o caminho completo da pasta `data\processed`.
-3. **Consultas.** Crie uma consulta em branco, abra o *Editor Avançado* e cole cada bloco de [`consultas.pq`](consultas.pq) com o nome indicado em `// Consulta:`. Comece pela `fnCsv`. Depois, *Fechar e aplicar*.
-4. **Relações.** Na *Exibição de modelo*, crie as 15 relações do diagrama acima (muitos para um, filtro em uma direção). Confira que a coluna `Posição` das tabelas de fato ficou como **número inteiro** (não como texto).
+1. **Dados.** Baixe o arquivo [`F1_2026_para_PowerBI.xlsx`](F1_2026_para_PowerBI.xlsx).
+2. **Carregar.** No Power BI Desktop: *Obter dados > Excel*, escolha o arquivo, **marque as 8 tabelas** (Calendário, Pilotos, Equipes, Resultados_Corrida, Resultados_Sprint, Qualificação, Pit_Stops e Voltas_Rápidas) e clique em *Carregar*. É um passo só.
+3. *(Alternativa, se preferir ler direto dos CSVs: use o [`consultas.pq`](consultas.pq). Cada bloco é uma consulta em branco.)*
+4. **Relações.** Na *Exibição de modelo*, o Power BI pode criar algumas relações sozinho. Confira e complete as 15 do diagrama acima (muitos para um, filtro em uma direção). Se aparecer alguma relação extra ou de muitos para muitos, exclua.
 5. **Tabela de medidas.** *Modelagem > Nova tabela* com `_Medidas = { 1 }`, e oculte a coluna criada.
 6. **Medidas.** Importe [`medidas.dax`](medidas.dax). No Tabular Editor 3, use *Arquivo > Novo > DAX Script*, cole e execute. No Power BI Desktop ou no Tabular Editor 2, crie cada medida e cole só a expressão, depois do sinal `=`.
 7. **Formatos.** Ajuste na hora: pontos e contagens em número inteiro, `Pit Mediano (s)` com 1 casa decimal, `Taxa de Abandono` em porcentagem, `Largada Média` e `Chegada Média` com 1 casa.
@@ -91,7 +92,7 @@ Com o filtro de rodadas **limpo** (temporada inteira, 22 corridas), o relatório
 
 **Teste do filtro de rodadas:** selecione as rodadas 18 a 22. Verstappen deve aparecer com 95 pontos e Antonelli com 87, como em "Últimas 5" do painel web.
 
-> Os valores acima mudam quando o F1DB publicar Abu Dhabi (06/12). Depois disso, rode `python run_pipeline.py` e atualize os CSVs. O painel web e este relatório devem mostrar os mesmos números.
+> Os valores acima mudam quando o F1DB publicar Abu Dhabi (06/12). Depois disso, rode `python run_pipeline.py`, depois `python powerbi/gerar_excel_powerbi.py`, e clique em *Atualizar* no Power BI apontando para o arquivo novo. O painel web e este relatório devem mostrar os mesmos números.
 
 ## Avisos honestos
 
