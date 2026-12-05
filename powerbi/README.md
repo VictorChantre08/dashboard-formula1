@@ -9,6 +9,7 @@ O relatório (`.pbix`) ainda será montado no Power BI Desktop. O que está pron
 | [`F1_2026_para_PowerBI.xlsx`](F1_2026_para_PowerBI.xlsx) | **Caminho mais fácil.** As 8 tabelas do modelo em um só arquivo, com os nomes exatos que as medidas esperam. Gerado por [`gerar_excel_powerbi.py`](gerar_excel_powerbi.py) |
 | [`consultas.pq`](consultas.pq) | Alternativa: consultas do Power Query (M) que leem os CSVs de `data/processed/` |
 | [`medidas.dax`](medidas.dax) | 57 medidas DAX: pontos, classificação com desempate, título decidido, pit stops e auditoria |
+| [`imagens/`](imagens/) | Emblemas das 11 equipes (sigla sobre a cor da equipe) e as taças de campeão, em PNG e SVG, iguais às do painel web. São desenhos próprios, não os logotipos oficiais |
 | [`tema-f1.json`](tema-f1.json) | Tema com as mesmas cores e fontes do painel web (versão clara) |
 | [`roteiro-paginas.md`](roteiro-paginas.md) | Páginas, visuais e campos de cada gráfico, espelhando as abas do painel web |
 
@@ -56,6 +57,7 @@ As tabelas de classificação (`Classif_*`) não entram no modelo. A classifica�
 7. **Formatos.** Ajuste na hora: pontos e contagens em número inteiro, `Pit Mediano (s)` com 1 casa decimal, `Taxa de Abandono` em porcentagem, `Largada Média` e `Chegada Média` com 1 casa.
 8. **Tema.** *Exibição > Temas > Procurar temas* e escolha [`tema-f1.json`](tema-f1.json).
 9. **Páginas.** Siga o [`roteiro-paginas.md`](roteiro-paginas.md).
+10. **Imagens.** Para os emblemas e as taças, use *Inserir > Imagem* ou, para um emblema por equipe nas tabelas, uma coluna de URL de imagem. A forma mais simples é inserir a taça ao lado dos cartões de campeão e as imagens das equipes na página Equipes.
 
 ## Decisões que valem explicar
 
