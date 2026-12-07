@@ -483,3 +483,25 @@ Rodada,GP,Data,Piloto_ID,Piloto,Número,Equipe_ID,Equipe,Motor,Grid,Posição,Si
 22,Qatar Grand Prix,2026-11-29,fernando-alonso,Fernando Alonso,14,aston-martin,Aston Martin,Honda,19,,DNF,34.0,,,,,Battery,0
 22,Qatar Grand Prix,2026-11-29,lance-stroll,Lance Stroll,18,aston-martin,Aston Martin,Honda,20,,DNF,25.0,,,,,Injury,0
 22,Qatar Grand Prix,2026-11-29,arvid-lindblad,Arvid Lindblad,41,racing-bulls,Racing Bulls,Red Bull Ford,8,,DNF,12.0,,,,,Collision damage,0
+23,Abu Dhabi Grand Prix,2026-12-06,max-verstappen,Max Verstappen,3,red-bull,Red Bull,Red Bull Ford,4,1,Classificado,58.0,1:27:36.635,,,,,25
+23,Abu Dhabi Grand Prix,2026-12-06,oscar-piastri,Oscar Piastri,81,mclaren,McLaren,Mercedes,5,2,Classificado,58.0,1:27:38.307,,+1.672,+1.672,,18
+23,Abu Dhabi Grand Prix,2026-12-06,kimi-antonelli,Kimi Antonelli,12,mercedes,Mercedes,Mercedes,2,3,Classificado,58.0,1:27:38.950,,+2.315,+0.643,,15
+23,Abu Dhabi Grand Prix,2026-12-06,george-russell,George Russell,63,mercedes,Mercedes,Mercedes,3,4,Classificado,58.0,1:27:46.168,,+9.533,+7.218,,12
+23,Abu Dhabi Grand Prix,2026-12-06,lando-norris,Lando Norris,1,mclaren,McLaren,Mercedes,7,5,Classificado,58.0,1:27:50.425,5.000,+13.790,+4.257,,10
+23,Abu Dhabi Grand Prix,2026-12-06,lewis-hamilton,Lewis Hamilton,44,ferrari,Ferrari,Ferrari,6,6,Classificado,58.0,1:27:52.437,,+15.802,+2.012,,8
+23,Abu Dhabi Grand Prix,2026-12-06,charles-leclerc,Charles Leclerc,16,ferrari,Ferrari,Ferrari,8,7,Classificado,58.0,1:27:53.685,,+17.050,+1.248,,6
+23,Abu Dhabi Grand Prix,2026-12-06,isack-hadjar,Isack Hadjar,6,red-bull,Red Bull,Red Bull Ford,1,8,Classificado,58.0,1:28:00.407,,+23.772,+6.722,,4
+23,Abu Dhabi Grand Prix,2026-12-06,pierre-gasly,Pierre Gasly,10,alpine,Alpine,Mercedes,11,9,Classificado,58.0,1:28:51.078,,+1:14.443,+50.671,,2
+23,Abu Dhabi Grand Prix,2026-12-06,oliver-bearman,Oliver Bearman,87,haas,Haas,Ferrari,14,10,Classificado,58.0,1:28:59.809,,+1:23.174,+8.731,,1
+23,Abu Dhabi Grand Prix,2026-12-06,franco-colapinto,Franco Colapinto,43,alpine,Alpine,Mercedes,13,11,Classificado,58.0,1:29:02.001,,+1:25.366,+2.192,,0
+23,Abu Dhabi Grand Prix,2026-12-06,nico-hulkenberg,Nico Hülkenberg,27,audi,Audi,Audi,12,12,Classificado,58.0,1:29:02.945,,+1:26.310,+0.944,,0
+23,Abu Dhabi Grand Prix,2026-12-06,liam-lawson,Liam Lawson,30,racing-bulls,Racing Bulls,Red Bull Ford,10,13,Classificado,58.0,1:29:03.487,5.000,+1:26.852,+0.542,,0
+23,Abu Dhabi Grand Prix,2026-12-06,carlos-sainz-jr,Carlos Sainz Jr.,55,williams,Williams,Mercedes,15,14,Classificado,57.0,,,+1 lap,,,0
+23,Abu Dhabi Grand Prix,2026-12-06,rafael-camara,Rafael Câmara,51,haas,Haas,Ferrari,18,15,Classificado,57.0,,,+1 lap,,,0
+23,Abu Dhabi Grand Prix,2026-12-06,fernando-alonso,Fernando Alonso,14,aston-martin,Aston Martin,Honda,19,16,Classificado,57.0,,,+1 lap,,,0
+23,Abu Dhabi Grand Prix,2026-12-06,alexander-albon,Alexander Albon,23,williams,Williams,Mercedes,17,17,Classificado,57.0,,,+1 lap,,,0
+23,Abu Dhabi Grand Prix,2026-12-06,lance-stroll,Lance Stroll,18,aston-martin,Aston Martin,Honda,20,18,Classificado,57.0,,,+1 lap,,,0
+23,Abu Dhabi Grand Prix,2026-12-06,sergio-perez,Sergio Pérez,11,cadillac,Cadillac,Ferrari,22,19,Classificado,56.0,,,+2 laps,,,0
+23,Abu Dhabi Grand Prix,2026-12-06,gabriel-bortoleto,Gabriel Bortoleto,5,audi,Audi,Audi,16,,DNF,36.0,,,,,Hydraulics,0
+23,Abu Dhabi Grand Prix,2026-12-06,valtteri-bottas,Valtteri Bottas,77,cadillac,Cadillac,Ferrari,21,,DNF,23.0,,,,,Hydraulics,0
+23,Abu Dhabi Grand Prix,2026-12-06,arvid-lindblad,Arvid Lindblad,41,racing-bulls,Racing Bulls,Red Bull Ford,9,,DNF,0.0,,,,,Collision,0

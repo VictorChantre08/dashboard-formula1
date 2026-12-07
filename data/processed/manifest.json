@@ -1,24 +1,24 @@
 {
   "source": "https://github.com/f1db/f1db",
   "license": "CC BY 4.0",
-  "commit": "4e06358bab6493eec219e9479283cced5f40c8e3",
-  "commit_date": "2026-11-29",
-  "release": "v2026.22.0",
+  "commit": "a30abd8c89387ed544dcb7cd708b0ff3bd5c3005",
+  "commit_date": "2026-12-06",
+  "release": "v2026.23.0",
   "rows": {
     "Calendário": 23,
-    "Pilotos": 36,
+    "Pilotos": 37,
     "Equipes": 11,
-    "Equipe_Pilotos": 39,
-    "Resultados_Corrida": 484,
+    "Equipe_Pilotos": 40,
+    "Resultados_Corrida": 506,
     "Resultados_Sprint": 132,
-    "Qualificação": 607,
-    "Grid_Largada": 484,
-    "Pit_Stops": 765,
-    "Voltas_Rápidas": 469,
-    "Piloto_do_Dia": 110,
+    "Qualificação": 629,
+    "Grid_Largada": 506,
+    "Pit_Stops": 801,
+    "Voltas_Rápidas": 490,
+    "Piloto_do_Dia": 115,
     "Classif_Pilotos": 25,
     "Classif_Construtores": 11,
-    "Classif_Pilotos_Rodada": 501,
-    "Classif_Construtores_Rodada": 242
+    "Classif_Pilotos_Rodada": 526,
+    "Classif_Construtores_Rodada": 253
   }
 }
