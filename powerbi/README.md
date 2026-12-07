@@ -69,32 +69,32 @@ As tabelas de classificação (`Classif_*`) não entram no modelo. A classifica�
 
 ## Conferência dos números
 
-Com o filtro de rodadas **limpo** (temporada inteira, 22 corridas), o relatório deve mostrar exatamente estes valores. Eles foram calculados com as mesmas regras em pandas, a partir das mesmas tabelas, e batem com o painel web.
+Com o filtro de rodadas **limpo** (temporada inteira, 23 corridas), o relatório deve mostrar exatamente estes valores. Eles foram calculados com as mesmas regras em pandas, a partir das mesmas tabelas, e batem com o painel web.
 
 | Medida | Contexto | Valor esperado |
 |---|---|---|
-| `Pontos` | Kimi Antonelli | 427 |
-| `Pontos` | Max Verstappen | 316 |
-| `Pontos` | George Russell / Lewis Hamilton / Lando Norris | 282 / 275 / 274 |
-| `Pontos` | Mercedes | 709 |
-| `Pontos` | Ferrari / Red Bull | 531 / 456 |
+| `Pontos` | Kimi Antonelli | 442 |
+| `Pontos` | Max Verstappen | 341 |
+| `Pontos` | George Russell / Lewis Hamilton / Lando Norris | 294 / 284 / 283 |
+| `Pontos` | Mercedes | 736 |
+| `Pontos` | Ferrari / Red Bull | 545 / 485 |
 | `Vitórias` | Antonelli / Mercedes | 10 / 13 |
 | `Poles` | Antonelli / Russell | 8 / 6 |
-| `Posição Piloto` | Antonelli, Verstappen, Russell, Hamilton, Norris | 1, 2, 3, 4, 5 |
+| `Posição Piloto` | Antonelli, Verstappen, Russell, Norris, Hamilton | 1, 2, 3, 4, 5 |
 | `Posição Equipe` | Mercedes, Ferrari, Red Bull | 1, 2, 3 |
 | `Rodada do Título Pilotos` | (sem filtro) | 19 |
 | `Rodada do Título Equipes` | (sem filtro) | 20 |
-| `Poles Convertidas em Vitória` | (sem filtro) | 14 de 22 corridas |
+| `Poles Convertidas em Vitória` | (sem filtro) | 14 de 23 corridas |
 | `Vencedores Diferentes` / `Equipes Vencedoras` | (sem filtro) | 6 / 4 |
-| `Pit Stops` / `Pit Stops Excluídos` | (sem filtro) | 744 / 21 |
-| `Pit Mediano (s)` | geral / Mercedes / Cadillac | 24,3 / 23,7 / 26,1 |
+| `Pit Stops` / `Pit Stops Excluídos` | (sem filtro) | 780 / 21 |
+| `Pit Mediano (s)` | geral / Mercedes / Cadillac | 24,2 / 23,6 / 26,0 |
 | `Pit Mais Rápido (s)` | geral | 17,1 (Nico Hülkenberg, R12) |
-| `Largada Média`, `Chegada Média`, `Saldo Médio de Posições` | Antonelli | 3,91 / 3,32 / +0,59 |
+| `Largada Média`, `Chegada Média`, `Saldo Médio de Posições` | Antonelli | 3,83 / 3,30 / +0,52 |
 | `Diferença p/ Pontos Oficiais Pilotos` e `Equipes` | qualquer piloto ou equipe | 0 |
 
-**Teste do filtro de rodadas:** selecione as rodadas 18 a 22. Verstappen deve aparecer com 95 pontos e Antonelli com 87, como em "Últimas 5" do painel web.
+**Teste do filtro de rodadas:** selecione as rodadas 19 a 23. Verstappen deve aparecer com 105 pontos e Antonelli com 77, como em "Últimas 5" do painel web.
 
-> Os valores acima mudam quando o F1DB publicar Abu Dhabi (06/12). Depois disso, rode `python run_pipeline.py`, depois `python powerbi/gerar_excel_powerbi.py`, e clique em *Atualizar* no Power BI apontando para o arquivo novo. O painel web e este relatório devem mostrar os mesmos números.
+> Estes são os valores finais da temporada (23 corridas, F1DB v2026.23.0). Se um dia os dados mudarem, rode `python run_pipeline.py`, depois `python powerbi/gerar_excel_powerbi.py`, e clique em *Atualizar* no Power BI apontando para o arquivo novo. O painel web e este relatório devem mostrar os mesmos números.
 
 ## Avisos honestos
 

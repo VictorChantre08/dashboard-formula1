@@ -2,7 +2,7 @@
 
 Cada página do relatório espelha uma aba do painel web. Os nomes entre colchetes são medidas de [`medidas.dax`](medidas.dax). Campos de tabela aparecem como `Tabela[Coluna]`.
 
-**Segmentação em todas as páginas (exceto Corridas):** *Segmentação de dados* numérica, no estilo **Entre**, sobre `Calendário[Rodada]`. Ela faz o papel dos campos *De* e *Até* do painel web. Adicione também dois botões com indicadores (*Marcadores*) para "Temporada" (sem filtro) e "Últimas 5" (rodadas 18 a 22 hoje).
+**Segmentação em todas as páginas (exceto Corridas):** *Segmentação de dados* numérica, no estilo **Entre**, sobre `Calendário[Rodada]`. Ela faz o papel dos campos *De* e *Até* do painel web. Adicione também dois botões com indicadores (*Marcadores*) para "Temporada" (sem filtro) e "Últimas 5" (rodadas 19 a 23 hoje).
 
 ## 1 · Visão geral
 
@@ -44,7 +44,7 @@ Ordene a tabela por `[Posição Piloto]` e use formatação condicional (barras 
 
 Crie uma página oculta "Detalhe da corrida" com *drill-through* por `Calendário[Rodada]`. Essa página não usa a segmentação de rodadas.
 
-A tabela mostra as 22 corridas concluídas e as agendadas, com o campo `Status`. As agendadas ficam sem vencedor, e o *drill-through* só deve ser usado nas concluídas.
+A tabela mostra as 23 corridas da temporada, todas concluídas, com o campo `Status`. Em uma temporada em andamento, as corridas agendadas ficam sem vencedor, e o *drill-through* só deve ser usado nas concluídas.
 
 ## 5 · Pit stops
 
