@@ -1,9 +1,9 @@
 {
   "source": "https://github.com/f1db/f1db",
   "license": "CC BY 4.0",
-  "commit": "a30abd8c89387ed544dcb7cd708b0ff3bd5c3005",
-  "commit_date": "2026-12-06",
-  "release": "v2026.23.0",
+  "commit": "3d1b0beb1b2960eed32e6cb7832f560fa01c8ee0",
+  "commit_date": "2026-12-07",
+  "release": "data: added 2027 entrants + harmonization entrant names",
   "rows": {
     "Calendário": 23,
     "Pilotos": 37,
