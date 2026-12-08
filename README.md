@@ -40,9 +40,18 @@ Montei um painel interativo da temporada 2026 de Fórmula 1 a partir de dados ab
 
 <img src="docs/img/08-celular.png" alt="Painel no celular" width="320">
 
+## Versão em Power BI
+
+Além do painel web, montei um resumo da temporada em Power BI, sobre as mesmas tabelas do pipeline. Ele mostra os campeões (Kimi Antonelli, 442 pontos, e Mercedes, 736), a classificação das equipes com pódios, poles, vitórias e pontos, e as corridas vencidas por cada piloto.
+
+![Resumo da temporada 2026 em Power BI](docs/img/09-dashboard-power-bi.png)
+
+O arquivo do relatório está em [`powerbi/Dashboard-F1.pbix`](powerbi/Dashboard-F1.pbix) e abre no Power BI Desktop. O modelo, as medidas DAX, o tema e o roteiro de páginas que usei como base estão na pasta [`powerbi/`](powerbi/). As imagens de troféus, o logotipo e a foto do carro que aparecem no relatório pertencem aos seus respectivos donos e estão ali apenas como ilustração, sem fins comerciais.
+
 ## Sumário
 
 - [Prévia](#prévia)
+- [Versão em Power BI](#versão-em-power-bi)
 - [Como conduzi o projeto](#como-conduzi-o-projeto)
 - [Para que serve](#para-que-serve)
 - [Como abrir](#como-abrir)
@@ -326,7 +335,7 @@ dashboard-formula1/
 ## Próximos passos
 
 - Temporada encerrada. Para um novo ano, basta rodar o pipeline com `--year` e a nova versão do F1DB.
-- Concluir a versão em Power BI (em desenvolvimento), sobre as tabelas de `data/processed/`. O modelo, as medidas DAX, o tema e o roteiro das páginas já estão na pasta [`powerbi/`](powerbi/).
+- Evoluir o relatório em Power BI com mais páginas (pilotos, corridas e pit stops), seguindo o roteiro em [`powerbi/`](powerbi/).
 - Complementar com outras fontes (por exemplo, telemetria), caso o escopo cresça.
 
 ## Autor
