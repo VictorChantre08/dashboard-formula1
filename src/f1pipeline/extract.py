@@ -26,13 +26,29 @@ def read_manifest(raw_dir: Path = RAW_DIR) -> dict:
             "commit": commit, "commit_date": date, "release": subject.replace("release: ", "")}
 
 
-def sync_f1db(raw_dir: Path = RAW_DIR) -> dict:
-    """Clona (primeira vez) ou atualiza (demais vezes) o F1DB e devolve o manifesto."""
+def latest_release_tag(year: int) -> str | None:
+    """Maior tag de versão estável do ano (ex.: v2026.23.0), ignorando pré-lançamentos."""
+    out = _git("ls-remote", "--tags", "--refs", F1DB_URL, f"refs/tags/v{year}.*")
+    versions = []
+    for line in out.splitlines():
+        tag = line.split("refs/tags/")[-1]
+        parts = tag[1:].split(".")
+        if len(parts) == 3 and all(p.isdigit() for p in parts):
+            versions.append((tuple(int(p) for p in parts), tag))
+    return max(versions)[1] if versions else None
+
+
+def sync_f1db(raw_dir: Path = RAW_DIR, year: int | None = None) -> dict:
+    """Clona (primeira vez) ou atualiza (demais vezes) o F1DB e devolve o manifesto.
+
+    Com `year`, usa a última versão publicada daquele ano (tag), e não o commit mais
+    recente do repositório, que pode já conter mudanças da temporada seguinte.
+    """
     raw_dir = Path(raw_dir)
-    if (raw_dir / ".git").exists():
-        _git("fetch", "--depth", "1", "origin", "HEAD", cwd=raw_dir)
-        _git("reset", "--hard", "FETCH_HEAD", cwd=raw_dir)
-    else:
+    ref = (latest_release_tag(year) if year else None) or "HEAD"
+    if not (raw_dir / ".git").exists():
         raw_dir.parent.mkdir(parents=True, exist_ok=True)
         _git("clone", "--depth", "1", F1DB_URL, str(raw_dir))
+    _git("fetch", "--depth", "1", "origin", ref if ref == "HEAD" else f"refs/tags/{ref}", cwd=raw_dir)
+    _git("reset", "--hard", "FETCH_HEAD", cwd=raw_dir)
     return read_manifest(raw_dir)

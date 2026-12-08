@@ -25,7 +25,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     print("1/4 Extração")
-    manifest = extract.read_manifest(args.raw_dir) if args.skip_extract else extract.sync_f1db(args.raw_dir)
+    manifest = extract.read_manifest(args.raw_dir) if args.skip_extract else extract.sync_f1db(args.raw_dir, args.year)
     print(f"    F1DB {manifest['release']} (commit {manifest['commit'][:7]}, {manifest['commit_date']})")
 
     print("2/4 Transformação")

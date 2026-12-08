@@ -306,6 +306,8 @@ As tabelas se relacionam por `Rodada`, `Piloto_ID` e `Equipe_ID`, no esquema est
 
 O arquivo `.github/workflows/update-data.yml` roda às segundas e terças (09:00 UTC), executa os testes e o pipeline e grava no repositório os arquivos que mudaram. Também pode ser disparado manualmente na aba *Actions*.
 
+O pipeline usa sempre a **última versão publicada** do F1DB para o ano (a tag, como `v2026.23.0`), e não o commit mais recente do repositório. Assim, mudanças da temporada seguinte não entram nos números da atual e a versão da fonte fica registrada de forma clara no painel.
+
 ### Estrutura do repositório
 
 ```
