@@ -304,7 +304,7 @@ As tabelas se relacionam por `Rodada`, `Piloto_ID` e `Equipe_ID`, no esquema est
 
 ### Atualização automática
 
-O arquivo `.github/workflows/update-data.yml` roda às segundas e terças (09:00 UTC), executa os testes e o pipeline e grava no repositório os arquivos que mudaram. Também pode ser disparado manualmente na aba *Actions*.
+O arquivo `.github/workflows/update-data.yml` roda de domingo a terça, de 6 em 6 horas, executa os testes e o pipeline e grava no repositório os arquivos que mudaram. Se só o Excel mudar de bytes (ele muda a cada execução, por causa dos metadados), nada é gravado. Também pode ser disparado manualmente na aba *Actions*.
 
 O pipeline usa sempre a **última versão publicada** do F1DB para o ano (a tag, como `v2026.23.0`), e não o commit mais recente do repositório. Assim, mudanças da temporada seguinte não entram nos números da atual e a versão da fonte fica registrada de forma clara no painel.
 
@@ -327,6 +327,7 @@ dashboard-formula1/
 │   └── export.py            # tabelas -> dashboard/data.json
 ├── tests/                   # pytest (helpers, mini-temporada, exportação, nomes)
 ├── docs/img/                # imagens do README
+├── powerbi/                 # relatório (.pbix), modelo, medidas DAX, tema e roteiro
 ├── .github/workflows/       # atualização automática dos dados
 ├── data/
 │   ├── raw/                 # clone do F1DB (ignorado pelo git)

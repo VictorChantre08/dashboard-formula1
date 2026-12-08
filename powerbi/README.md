@@ -1,6 +1,6 @@
 # Versão em Power BI
 
-Esta pasta é o ponto de partida do relatório em Power BI, feito sobre as mesmas tabelas que alimentam o painel web. O objetivo é o mesmo painel, agora com um modelo em esquema estrela e as regras escritas em DAX.
+Esta pasta reúne a versão em Power BI do projeto, feita sobre as mesmas tabelas que alimentam o painel web: um modelo em esquema estrela e as regras escritas em DAX.
 
 O relatório de resumo da temporada está em [`Dashboard-F1.pbix`](Dashboard-F1.pbix) (abre no Power BI Desktop). Os demais arquivos desta pasta são o material de base para construir e ampliar o relatório:
 

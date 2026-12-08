@@ -4,7 +4,7 @@ name: Atualizar dados
 # valida e, se algo mudou, grava os arquivos atualizados no repositório.
 on:
   schedule:
-    - cron: "0 9 * * 1,2"   # segundas e terças, 09:00 UTC (corridas acontecem aos domingos)
+    - cron: "17 */6 * * 0,1,2"   # domingo a terça, de 6 em 6 horas, em minuto não cheio (o GitHub atrasa horários cheios)
   workflow_dispatch:         # permite rodar manualmente pela aba Actions
 
 permissions:
@@ -29,9 +29,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/processed output dashboard/data.json
-          if git diff --cached --quiet; then
-            echo "Sem mudanças nos dados."
-          else
+          # O Excel muda de bytes a cada execução (metadados). Só grava se algo além dele mudou.
+          if git diff --cached --name-only | grep -qv '\.xlsx$'; then
             git commit -m "dados: atualização automática ($(date -u +%F))"
             git push
+          else
+            echo "Sem mudanças nos dados."
           fi
